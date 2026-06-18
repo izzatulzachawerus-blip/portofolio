@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Skills</title>
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="skills.css">
+
+  <!-- FONT -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<header class="header">
+  <div class="container">
+
+    <h1 class="logo">MyPortfolio</h1>
+
+    <!-- HAMBURGER -->
+    <div class="hamburger" id="hamburger">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+
+    <!-- NAV -->
+    <nav class="navbar" id="navbar">
+      <ul class="navbar-list">
+        <li><a href="home.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="portofolio.html">Portfolio</a></li>
+        <li><a href="mulazamah.html">Mulazamah</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="skills.html" class="active">Skills</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="penutupan.html">Penutupan</a></li>
+      </ul>
+    </nav>
+
+  </div>
+</header>
+
+<!-- SKILLS -->
+<section class="skills">
+  <h2 class="section-title">Skills</h2>
+  <div class="line"></div>
+
+  <div class="skills-grid">
+
+    <div class="skill-bar">
+      <p>HTML</p>
+      <div class="bar"><span style="width: 100%"></span></div>
+    </div>
+
+    <div class="skill-bar">
+      <p>CSS</p>
+      <div class="bar"><span style="width: 100%"></span></div>
+    </div>
+
+    <div class="skill-bar">
+      <p>Django</p>
+      <div class="bar"><span style="width: 95%"></span></div>
+    </div>
+
+    <div class="skill-bar">
+      <p>Python</p>
+      <div class="bar"><span style="width: 88%"></span></div>
+    </div>
+    
+
+    <div class="skill-bar">
+      <p>JavaScript</p>
+      <div class="bar"><span style="width: 77%"></span></div>
+    </div>
+
+    <div class="skill-bar">
+      <p>PostgreSQL</p>
+      <div class="bar"><span style="width: 90%"></span></div>
+    </div>
+
+    <div class="skill-bar">
+      <p>Responsive Design</p>
+      <div class="bar"><span style="width: 85%"></span></div>
+    </div>
+
+  </div>
+</section>
+
+<script>
+const hamburger = document.getElementById("hamburger");
+const navbar = document.getElementById("navbar");
+
+hamburger.addEventListener("click", () => {
+  hamburger.classList.toggle("active");
+  navbar.classList.toggle("active");
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modern Dark Portfolio</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="home.css">
+
+    <!-- ICON -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <!-- TYPED JS (Ditambahkan untuk efek mengetik) -->
+    <script src="https://unpkg.com/typed.js@2.1.0/dist/typed.umd.js"></script>
+</head>
+<body>
+
+<!-- ================= HEADER ================= -->
+<header class="header">
+    <div class="container">
+        <div class="logo">MyPortfolio</div>
+
+        <!-- HAMBURGER -->
+        <div class="hamburger" id="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+
+        <!-- NAVBAR -->
+        <nav class="navbar" id="navbar">
+            <ul class="navbar-list">
+                <li><a href="home.html" class="active">Home</a></li>
+                <li><a href="about.html">About Me</a></li>
+                <li><a href="portofolio.html">Portfolio</a></li>
+                <li><a href="mulazamah.html">Mulazamah</a></li>
+                <li><a href="services.html">Services</a></li>
+                <li><a href="skills.html">Skills</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="penutupan.html">Penutupan</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<!-- ================= HERO ================= -->
+<section class="hero" id="home">
+    <div class="hero-container">
+
+        <div class="hero-image">
+            <img src="gambar_buat_home.jpg" alt="Hero Image">
+        </div>
+
+        <div class="hero-text">
+            <h3 class="sub">Welcome to My Space</h3>
+            <h1 class="title">Ezzal_Do</h1>
+            <!-- Teks dikosongkan dan diberi id agar diisi oleh JavaScript -->
+            <p class="desc"><span id="typing-text"></span></p>
+        </div>
+
+    </div>
+</section>
+
+<!-- ================= SCRIPT ================= -->
+<script>
+// Script Hamburger Menu bawaan kamu
+const hamburger = document.getElementById("hamburger");
+const navbar = document.getElementById("navbar");
+
+hamburger.addEventListener("click", () => {
+  hamburger.classList.toggle("active");
+  navbar.classList.toggle("active");
+});
+
+
+var typed = new Typed('#typing-text', {
+    strings: ['I turn ideas into modern and elegant digital designs with a dark, clean, and minimal touch.'],
+    typeSpeed: 40,      
+    backSpeed: 20,      
+    backDelay: 2000,    
+    loop: true,         
+    showCursor: true,   
+    cursorChar: '|'    
+});
+</script>
+
+</body>
+</html>

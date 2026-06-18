@@ -1,0 +1,149 @@
+/* RESET */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+body {
+  background: #0c0c0c;
+  color: #e2e8f0;
+}
+
+/* HEADER */
+.header {
+  background: rgba(30, 41, 59, 0.95);
+  padding: 15px 0;
+  position: fixed;
+  width: 100%;
+  top: 0;
+  z-index: 1000;
+}
+
+.container {
+  width: 90%;
+  max-width: 1200px;
+  margin: auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  color: white;
+   
+}
+
+/* NAV */
+.navbar-list {
+  display: flex;
+  gap: 30px;
+  list-style: none; /* 🔥 INI YANG NGILANGIN BULLET */
+}
+
+.navbar-list a {
+  text-decoration: none;
+  color: #cbd5f5;
+
+  font-size: 14px;     /* 🔥 lebih gede */
+  font-weight: 350;    /* 🔥 semi bold (ini kunci!) */
+  
+
+  transition: 0.3s;
+}
+
+.navbar-list a:hover {
+  color: #3b82f6;
+}
+
+.navbar-list a.active {
+  color: #3b82f6;
+}
+
+/* HAMBURGER */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+}
+
+.hamburger span {
+  width: 25px;
+  height: 3px;
+  background: white;
+}
+
+/* ========= NAVBAR MOBILE ========= */
+@media (max-width: 768px) {
+    .hamburger {
+        display: flex;
+    }
+
+    .navbar {
+        position: absolute;
+        top: 65px;
+        right: 0;
+        width: 100%;
+        background: rgba(40, 58, 90, 0.98);
+        display: none;
+        padding: 20px 0;
+        text-align: center;
+    }
+
+    .navbar.active {
+        display: block;
+    }
+
+    .navbar-list {
+        flex-direction: column;
+        gap: 20px;
+    }
+}
+
+/* SKILLS */
+.skills {
+  padding: 120px 20px;
+  width: 90%;
+  margin: auto;
+}
+
+.section-title {
+  text-align: center;
+  font-size: 40px;
+  color: #ffffff;
+}
+
+.line {
+  width: 60px;
+  height: 3px;
+  background: #3b82f6;
+  margin: 10px auto 40px;
+}
+
+/* GRID */
+.skills-grid {
+  display: grid;
+  gap: 25px;
+}
+
+/* BAR */
+.skill-bar p {
+  color: #cbd5f5;
+  margin-bottom: 8px;
+}
+
+.bar {
+  background: #1e293b;
+  height: 12px;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.bar span {
+  display: block;
+  height: 12px;
+  background: #3b82f6;
+  border-radius: 10px;
+}

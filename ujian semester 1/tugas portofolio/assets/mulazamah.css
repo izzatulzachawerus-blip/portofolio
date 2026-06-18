@@ -1,0 +1,363 @@
+/* ================= RESET ================= */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+  background: #0c0c0c;
+  color: white;
+  overflow-x: hidden;
+}
+
+/* ================= HEADER & NAVIGASI ================= */
+.header {
+ background: #2d3f5f;
+  padding: 15px 10%;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 999;
+}
+
+.container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+}
+
+.logo {
+  font-size: 22px;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+.navbar-list {
+  display: flex;
+  gap: 25px;
+  list-style: none;
+}
+
+.navbar-list a {
+  text-decoration: none;
+  color: #94a3b8;
+  font-size: 14px;
+  font-weight: 500;
+  transition: 0.3s;
+}
+
+.navbar-list a:hover,
+.navbar-list a.active {
+  color: #38bdf8;
+}
+
+/* ================= HAMBURGER MENU (MOBILE) ================= */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  cursor: pointer;
+  z-index: 2000;
+}
+
+.hamburger span {
+  width: 25px;
+  height: 3px;
+  background: white;
+  margin: 2px 0;
+  transition: 0.3s ease-in-out;
+}
+
+/* ================= PORTFOLIO SECTION ================= */
+.portfolio {
+  padding: 140px 10% 60px; /* Jarak atas biar ga ketutup header fixed */
+}
+
+.section-title {
+  font-size: 40px; /* Ukuran font judul utama */
+  font-weight: bold;
+  color: #d8dee1; /* Warna biru muda */
+  margin-bottom: 40px;
+  text-align: left;
+}
+
+/* GRID KARTU */
+.portfolio-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 30px;
+  justify-content: center;
+}
+
+/* DESAIN KARTU (CARD) */
+.portfolio-card {
+  background: #0f172a;
+  border-radius: 15px;
+  padding: 20px;
+  border: 1px solid rgba(56, 189, 248, 0.15);
+  transition: all 0.3s ease;
+}
+
+.portfolio-card:hover {
+  transform: translateY(-8px);
+  border-color: #38bdf8;
+  box-shadow: 0 10px 25px rgba(56, 189, 248, 0.2);
+}
+
+/* Pembungkus Gambar di Card */
+.portfolio-card a {
+  display: block;
+  width: 100%;
+  height: 180px;
+  border-radius: 10px;
+  overflow: hidden;
+  margin-bottom: 15px;
+}
+
+.portfolio-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.portfolio-card:hover img {
+  transform: scale(1.05);
+}
+
+/* Teks Komponen Card */
+.portfolio-card h3 {
+  font-size: 18px;
+  margin-bottom: 8px;
+  color: #f8fafc;
+}
+
+.portfolio-card p {
+  font-size: 14px;
+  color: #cbd5e1;
+  line-height: 1.6;
+  margin-bottom: 15px;
+}
+
+/* Badge Tags */
+.tags {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.tags span {
+  display: inline-block;
+  padding: 4px 12px;
+  font-size: 12px;
+  font-weight: 500;
+  border-radius: 20px;
+  border: 1px solid #38bdf8;
+  color: #38bdf8;
+  background: rgba(56, 189, 248, 0.05);
+}
+
+/* ================= POP-UP OVERLAY (MURNI CSS MODAL) ================= */
+.video-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  background: rgba(2, 6, 23, 0.85);
+  backdrop-filter: blur(8px);
+  z-index: 9999;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+}
+
+/* Pemicu Jendela Aktif lewat Anchor HTML */
+.video-overlay:target {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* Kotak Frame Utama Jendela Pop-up */
+.video-popup-box {
+  position: relative;
+  width: 90%;
+  max-width: 650px;
+  background: #0f172a;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+  border: 1px solid rgba(56, 189, 248, 0.25);
+  z-index: 10001;
+  padding: 25px;
+}
+
+.video-popup-box h2 {
+  font-size: 22px;
+  color: #f8fafc;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.video-popup-box video {
+  width: 100%;
+  border-radius: 8px;
+  display: block;
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+  background: #020617;
+}
+
+/* Area Klik di luar Kotak untuk Menutup Pop-Up */
+.overlay-close-area {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+  z-index: 10000;
+}
+
+/* ================= SPECIAL STYLE: MULTI-VIDEO (MULAZAMAH 1) ================= */
+.video-popup-box.multi-video {
+  max-height: 80vh; /* Membatasi tinggi kotak modal agar tidak meluber */
+  overflow-y: auto;  /* Mengaktifkan scrollbar vertikal internal */
+}
+
+.video-popup-box.multi-video h2 {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  padding-bottom: 12px;
+  position: sticky;
+  top: 0;
+  background: #0f172a;
+  z-index: 10;
+}
+
+.video-item {
+  background: #1e293b;
+  padding: 15px;
+  border-radius: 10px;
+  margin-bottom: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.video-item p {
+  font-size: 14px;
+  color: #38bdf8;
+  margin-bottom: 10px;
+  font-weight: 600;
+}
+
+/* ================= DESIGN TOMBOL GOOGLE DOCS LINK ================= */
+.doc-button {
+  display: inline-block;
+  padding: 12px 28px;
+  background-color: #38bdf8;
+  color: #020617;
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 15px;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+  border: 1px solid transparent;
+}
+
+.doc-button i {
+  margin-right: 8px;
+}
+
+.doc-button:hover {
+  background-color: transparent;
+  color: #38bdf8;
+  border-color: #38bdf8;
+  box-shadow: 0 0 15px rgba(56, 189, 248, 0.3);
+  transform: scale(1.02);
+}
+
+/* ================= MEDIA QUERIES (RESPONSIVE SCREEN) ================= */
+@media (max-width: 768px) {
+  /* Kita kunci posisi header atas agar tidak ikut melebar */
+  .header {
+    padding: 15px 5%;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: auto; /* Memastikan header aslinya tetap tipis */
+  }
+
+  .hamburger {
+    display: flex;
+    gap: 5px;
+  }
+
+  /* Animasi Hamburger ke Silang (X) */
+  .hamburger.active span:nth-child(1) {
+    transform: rotate(45deg) translate(6px, 6px);
+  }
+  .hamburger.active span:nth-child(2) {
+    opacity: 0;
+  }
+  .hamburger.active span:nth-child(3) {
+    transform: rotate(-45deg) translate(5px, -5px);
+  }
+
+  /* SOLUSI UTAMA: Batasi tinggi menu secara ketat */
+  .navbar {
+    position: fixed; /* Tetap mengunci posisi di atas */
+    top: 0;
+    left: 0;
+    width: 100%;
+    
+    /* UBAH DI SINI: Jangan pakai 100vh. Kita pakai ukuran pixel konstan */
+    height: 400px !important; 
+    
+    background: #1e2d4a; /* Warna biru gelap sesuai foto */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.6); /* Efek bayangan tegas di batas bawah */
+    
+    /* Efek memunculkan menu (geser sedikit dari atas) */
+    transform: translateY(-500px); /* Sembunyikan ke atas sejauh tingginya */
+    transition: transform 0.3s ease-in-out;
+    z-index: 1500;
+  }
+
+  /* Ketika Aktif / Diklik */
+  .navbar.active {
+    transform: translateY(0); /* Muncul pas di atas */
+  }
+
+  /* Susunan Link Menu di Dalam Kotak */
+  .navbar-list {
+    flex-direction: column;
+    gap: 18px; /* Jarak antar menu sedikit dirapatkan */
+    text-align: center;
+    padding-top: 50px; /* Jarak agar teks menu tidak menabrak logo */
+  }
+
+  .navbar-list a {
+    font-size: 16px;
+    color: #ffffff;
+    font-weight: 500;
+    text-decoration: none;
+  }
+
+  .navbar-list a:hover,
+  .navbar-list a.active {
+    color: #38bdf8;
+  }
+}
+  
+  .portfolio {
+    padding: 100px 5% 40px;
+  }

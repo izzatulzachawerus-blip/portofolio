@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact</title>
+
+  <link rel="stylesheet" href="contact.css">
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <script src="https://unpkg.com/typed.js@2.1.0/dist/typed.umd.js"></script>
+</head>
+<body>
+
+<header class="header">
+  <div class="container">
+
+    <h1 class="logo">MyPortfolio</h1>
+
+    <div class="hamburger" id="hamburger">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+
+    <nav class="navbar" id="navbar">
+      <ul class="navbar-list">
+        <li><a href="home.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="portofolio.html">Portfolio</a></li>
+        <li><a href="mulazamah.html">Mulazamah</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="skills.html">Skills</a></li>
+        <li><a href="contact.html" class="active">Contact</a></li>
+        <li><a href="penutupan.html">Penutupan</a></li>
+      </ul>
+    </nav>
+
+  </div>
+</header>
+
+<section class="contact" id="contact">
+  <div class="contact-container">
+
+    <div class="contact-text">
+      <h2>Contact Me</h2>
+      <div class="line"></div>
+      <p id="contact-desc"></p>
+
+      <div class="contact-icons">
+
+        <a href="https://www.instagram.com/dont_bctv/" target="_blank">
+          <i class="fa-brands fa-instagram"></i>
+        </a>
+
+        <a href="https://www.youtube.com/channel/UCskWt91Po9AxDeYIQjWEwJw" target="_blank">
+          <i class="fa-brands fa-youtube"></i>
+        </a>
+
+        <a href="https://wa.me/6288221757250" target="_blank">
+          <i class="fa-brands fa-whatsapp"></i>
+        </a>
+
+        <a href="mailto:izzatulzachawerus@gmail.com">
+          <i class="fa-solid fa-envelope"></i>
+        </a>
+
+      </div>
+    </div>
+
+    <div class="contact-image">
+      <img src="buat_contact.jpg" alt="Contact Image">
+    </div>
+
+  </div>
+</section>
+
+<script>
+// 1. SCRIPT HAMBURGER
+const hamburger = document.getElementById("hamburger");
+const navbar = document.getElementById("navbar");
+
+hamburger.addEventListener("click", () => {
+  hamburger.classList.toggle("active");
+  navbar.classList.toggle("active");
+});
+
+// 2. SCRIPT EFEK KETIK (BERULANG / LOOPING)
+new Typed('#contact-desc', {
+    strings: ['Hubungi saya melalui platform berikut di pencet yaa!!'],
+    typeSpeed: 40,     
+    backSpeed: 20,      
+    backDelay: 2500,    
+    loop: true,         
+    showCursor: true,   
+    cursorChar: ''
+});
+</script>
+
+</body>
+</html>

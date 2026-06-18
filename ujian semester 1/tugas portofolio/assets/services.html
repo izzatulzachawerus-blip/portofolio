@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Portfolio</title>
+
+  <link rel="stylesheet" href="services.css">
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <script src="https://unpkg.com/typed.js@2.1.0/dist/typed.umd.js"></script>
+</head>
+<body>
+
+<header class="header">
+  <div class="container">
+    <h1 class="logo">MyPortfolio</h1>
+
+    <nav class="navbar" id="navbar">
+      <ul class="navbar-list">
+        <li><a href="home.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="portofolio.html">Portfolio</a></li>
+        <li><a href="mulazamah.html">Mulazamah</a></li>
+        <li><a href="services.html" class="active" >Services</a></li>
+        <li><a href="skills.html">Skills</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="penutupan.html">Penutupan</a></li>
+      </ul>
+    </nav>
+
+    <div class="hamburger" id="hamburger">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+  </div>
+</header>
+
+<section class="services">
+  <div class="services-container">
+
+    <div class="services-text">
+      <h2>My Services</h2>
+      <div class="line"></div>
+      <p id="services-desc"></p>
+    </div>
+
+    <div class="services-grid">
+      <div class="service-box">
+        <i class="fas fa-code"></i>
+        <h3>Web Development</h3>
+        <p>Website modern, cepat & responsive.</p>
+      </div>
+
+      <div class="service-box">
+        <i class="fas fa-paint-brush"></i>
+        <h3>UI Design</h3>
+        <p>Desain clean & user-friendly.</p>
+      </div>
+
+      <div class="service-box">
+        <i class="fas fa-mobile-alt"></i>
+        <h3>Responsive</h3>
+        <p>Tampilan semua device aman.</p>
+      </div>
+
+      <div class="service-box">
+        <i class="fas fa-rocket"></i>
+        <h3>Performance</h3>
+        <p>Loading cepat & ringan.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<script>
+// 1. SCRIPT HAMBURGER
+const hamburger = document.getElementById("hamburger");
+const navbar = document.getElementById("navbar");
+
+hamburger.addEventListener("click", () => {
+  hamburger.classList.toggle("active");
+  navbar.classList.toggle("active");
+});
+
+// 2. SCRIPT EFEK KETIK (BERHENTI / TIDAK MENGULANG)
+new Typed('#services-desc', {
+    strings: ['Saya menyediakan berbagai layanan digital seperti pembuatan website, desain UI modern, dan optimasi performa.'],
+    typeSpeed: 30,      
+    loop: false,       
+    showCursor: false   
+});
+</script>
+
+</body>
+</html>

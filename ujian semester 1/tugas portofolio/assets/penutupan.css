@@ -1,0 +1,204 @@
+/* ================= RESET ================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Poppins", sans-serif;
+}
+
+/* ================= GLOBAL ================= */
+html, body {
+   background: #0c0c0c;
+    color: #d7d7d7;
+}
+
+/* ================= NAVBAR ================= */
+.header {
+    background: #2f4363;
+    padding: 15px 0;
+    position: fixed;
+    width: 100%;
+    top: 0;
+    left: 0;
+    z-index: 999;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+.container {
+    width: 90%;
+    margin: auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    color: #ffffff;
+    font-size: 24px;
+    font-weight: 700;
+}
+
+/* ================= MENU ================= */
+.navbar {
+    display: flex;
+}
+
+.navbar-list {
+    list-style: none;
+    display: flex;
+    gap: 30px;
+}
+
+.navbar-list li a {
+    text-decoration: none;
+    color: #d7d7d7;
+    font-size: 15px;
+    transition: 0.3s;
+}
+
+.navbar-list li a:hover {
+    color: #6fa3d3;
+}
+
+.navbar-list li a.active {
+    color: #6fa3d3;
+}
+
+/* UNDERLINE */
+.navbar-list li a::after {
+    content: "";
+    display: block;
+    width: 0%;
+    height: 2px;
+    background: #6fa3d3;
+    transition: 0.3s;
+    margin-top: 5px;
+}
+
+.navbar-list li a:hover::after,
+.navbar-list li a.active::after {
+    width: 100%;
+}
+
+/* ================= HAMBURGER ================= */
+.hamburger {
+    display: none;
+    flex-direction: column;
+    cursor: pointer;
+    gap: 4px; /* lebih rapet */
+}
+
+.hamburger span {
+    width: 25px;
+    height: 3px;
+    background: #ffffff;
+    border-radius: 5px;
+    transition: 0.3s;
+}
+
+/* ANIMASI JADI X */
+.hamburger.active span:nth-child(1) {
+    transform: rotate(45deg) translate(5px, 5px);
+}
+
+.hamburger.active span:nth-child(2) {
+    opacity: 0;
+}
+
+.hamburger.active span:nth-child(3) {
+    transform: rotate(-45deg) translate(5px, -5px);
+}
+
+/* ================= PENUTUPAN ================= */
+.thankyou {
+    padding: 120px 0;
+    background: #1b1e24;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+}
+
+.thankyou-container {
+    width: 90%;
+    margin: auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 50px;
+    align-items: center;
+}
+
+/* TEXT */
+.thankyou-text h2 {
+    font-size: 44px;
+    color: #ffffff;
+    margin-bottom: 10px;
+}
+
+.thankyou-text .line {
+    width: 60px;
+    height: 3px;
+    background: #6fa3d3;
+    margin-bottom: 20px;
+    border-radius: 2px;
+}
+
+.thankyou-text p {
+    color: #bfbfbf;
+    line-height: 1.7;
+    margin-bottom: 12px;
+}
+
+/* IMAGE */
+.thankyou-image img {
+    width: 100%;
+    height: 420px;
+    object-fit: cover;
+    border-radius: 24px;
+    box-shadow: 0 20px 45px rgba(0,0,0,0.5);
+}
+
+/* ================= MOBILE ================= */
+@media (max-width: 768px) {
+
+  /* HAMBURGER MUNCUL */
+  .hamburger {
+    display: flex;
+  }
+
+  /* NAVBAR MOBILE STYLE */
+  .navbar {
+    position: fixed;
+    top: 0;
+    right: -100%;
+    width: 220px;
+    height: 100vh;
+    background: #1e293b;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: 0.3s ease;
+  }
+
+  .navbar.active {
+    right: 0;
+  }
+
+  .navbar-list {
+    flex-direction: column;
+    text-align: center;
+    gap: 30px;
+  }
+    /* SECTION */
+    .thankyou-container {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+
+    .thankyou-text h2 {
+        font-size: 36px;
+    }
+
+    .thankyou-image img {
+        height: 300px;
+    }
+}

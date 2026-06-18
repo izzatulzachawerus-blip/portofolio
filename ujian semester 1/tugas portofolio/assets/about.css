@@ -1,0 +1,235 @@
+/* ================= RESET ================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* ================= GLOBAL ================= */
+body {
+    background: #0c0c0c;
+    color: #ffffff;
+    font-family: sans-serif;
+}
+
+/* ================= HEADER ================= */
+.header {
+    width: 100%;
+    background: rgba(40, 58, 90, 0.9);
+    padding: 15px 0;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 999;
+    border-bottom: 1px solid #333;
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 22px;
+    font-weight: 700;
+    color: #ffffff;
+}
+
+/* ================= NAVBAR ================= */
+.navbar {
+    transition: 0.3s ease;
+}
+
+.navbar-list {
+    list-style: none;
+    display: flex;
+    gap: 30px;
+}
+
+.navbar-list li a {
+    text-decoration: none;
+    color: #ffffff;
+    font-size: 16px;
+    transition: 0.3s;
+    position: relative;
+}
+
+/* HOVER */
+.navbar-list li a:hover {
+    color: #6fa3d3;
+}
+
+/* GARIS */
+.navbar-list li a::after {
+    content: "";
+    position: absolute;
+    width: 0%;
+    height: 2px;
+    background: #6fa3d3;
+    left: 0;
+    bottom: -5px;
+    transition: 0.3s;
+}
+
+.navbar-list li a:hover::after {
+    width: 100%;
+}
+
+/* ACTIVE */
+.navbar-list li a.active {
+    color: #6fa3d3;
+}
+
+.navbar-list li a.active::after {
+    width: 100%;
+}
+
+/* ================= HAMBURGER ================= */
+.hamburger {
+    display: none;
+    flex-direction: column;
+    cursor: pointer;
+    gap: 5px;
+    z-index: 1000;
+}
+
+.hamburger span {
+    width: 28px;
+    height: 3px;
+    background: #fff;
+    transition: 0.3s;
+}
+
+/* ANIMASI JADI X */
+.hamburger.active span:nth-child(1) {
+    transform: rotate(45deg) translate(5px, 5px);
+}
+
+.hamburger.active span:nth-child(2) {
+    opacity: 0;
+}
+
+.hamburger.active span:nth-child(3) {
+    transform: rotate(-45deg) translate(6px, -6px);
+}
+
+/* ========= NAVBAR MOBILE ========= */
+@media (max-width: 768px) {
+    .hamburger {
+        display: flex;
+    }
+
+    .navbar {
+        position: absolute;
+        top: 65px;
+        right: 0;
+        width: 100%;
+        background: rgba(40, 58, 90, 0.98);
+        display: none;
+        padding: 20px 0;
+        text-align: center;
+    }
+
+    .navbar.active {
+        display: block;
+    }
+
+    .navbar-list {
+        flex-direction: column;
+        gap: 20px;
+    }
+}
+/* ================= ABOUT ================= */
+.about {
+    padding: 110px 0;
+}
+
+.about-container {
+    width: 90%;
+    max-width: 1200px;
+    margin: auto;
+}
+
+/* IMAGES */
+.about-images {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    margin-bottom: 80px;
+}
+
+.about-images img {
+    width: 100%;
+    height: 260px;
+    object-fit: cover;
+    border-radius: 20px;
+    display: block;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+    transition: 0.4s ease;
+}
+
+.about-images img:hover {
+    transform: scale(1.05);
+}
+
+/* TEXT */
+.about-text h2 {
+    font-size: 42px;
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+/* LINE */
+.line {
+    width: 80px;
+    height: 3px;
+    background: #6fa3d3;
+    margin: 10px auto 30px;
+}
+
+/* CARDS */
+.about-cards {
+    display: flex;
+    gap: 30px;
+    margin-top: 45px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.card {
+    background: #1e293b;
+    padding: 30px;
+    border-radius: 20px;
+    max-width: 350px;
+    border: 1px solid #334155;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-10px);
+    border-color: #6fa3d3;
+}
+
+.card p {
+    color: #cbd5e1;
+    line-height: 1.7;
+}
+
+/* ================= MOBILE ABOUT ================= */
+@media (max-width: 768px) {
+    .about-images {
+        grid-template-columns: 1fr;
+    }
+
+    .about-images img {
+        height: 220px;
+    }
+
+    .about-text h2 {
+        font-size: 32px;
+    }
+}

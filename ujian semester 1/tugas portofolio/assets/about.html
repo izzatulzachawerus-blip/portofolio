@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About</title>
+  <link rel="stylesheet" href="about.css">
+
+  <script src="https://unpkg.com/typed.js@2.1.0/dist/typed.umd.js"></script>
+</head>
+
+<body>
+
+<header class="header">
+  <div class="container">
+
+    <h1 class="logo">MyPortfolio</h1>
+
+    <div class="hamburger" id="hamburger">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+
+    <nav class="navbar" id="navbar">
+      <ul class="navbar-list">
+        <li><a href="home.html">Home</a></li>
+        <li><a href="about.html" class="active">About</a></li>
+        <li><a href="portofolio.html">Portfolio</a></li>
+        <li><a href="mulazamah.html">Mulazamah</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="skills.html">Skills</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="penutupan.html">Penutupan</a></li>
+      </ul>
+    </nav>
+
+  </div>
+</header>
+
+<section class="about" id="about">
+  <div class="about-container">
+
+    <div class="about-text">
+      <h2>About Me</h2>
+      <div class="line"></div>
+
+      <div class="about-cards">
+        <div class="card">
+          <h3>My Vision</h3>
+          <p id="vision-text"></p>
+        </div>
+
+        <div class="card">
+          <h3>My Mission</h3>
+          <p id="mission-text"></p>
+        </div>
+      </div>
+    </div>
+
+    <div class="about-images">
+      <img src="buat_about1.jpg" alt="About Image 1">
+      <img src="buat_about_gnt.png" alt="About Image 2">
+      <img src="buat_about3.jpg" alt="About Image 3">
+    </div>
+
+  </div>
+</section>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  // 1. SCRIPT HAMBURGER
+  const hamburger = document.getElementById("hamburger");
+  const navbar = document.getElementById("navbar");
+
+  if (hamburger && navbar) {
+    hamburger.addEventListener("click", function () {
+      hamburger.classList.toggle("active");
+      navbar.classList.toggle("active");
+    });
+  }
+
+  
+  
+  
+  new Typed('#vision-text', {
+    strings: ['Menjadi web developer yang mampu membuat website modern, responsif, dan mudah digunakan oleh semua orang.'],
+    typeSpeed: 30,
+    loop: false,        
+    showCursor: false   
+  });
+
+  
+  new Typed('#mission-text', {
+    strings: ['Terus belajar teknologi web, meningkatkan skill desain, dan membangun project yang bermanfaat serta profesional.'],
+    typeSpeed: 30,
+    startDelay: 1500,   
+    loop: false,        
+    showCursor: false  
+  });
+});
+</script>
+
+</body>
+</html>

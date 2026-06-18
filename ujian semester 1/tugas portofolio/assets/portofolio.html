@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portfolio</title>
+  <link rel="stylesheet" href="portofolio.css">
+
+  <script src="https://unpkg.com/typed.js@2.1.0/dist/typed.umd.js"></script>
+</head>
+
+<body>
+
+<header class="header">
+  <div class="container">
+
+    <h1 class="logo">MyPortfolio</h1>
+
+    <div class="hamburger" id="hamburger">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+
+    <nav class="navbar" id="navbar">
+      <ul class="navbar-list">
+        <li><a href="home.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="portofolio.html" class="active" >Portfolio</a></li>
+        <li><a href="mulazamah.html">Mulazamah</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="skills.html">Skills</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="penutupan.html">Penutupan</a></li>
+      </ul>
+    </nav>
+
+  </div>
+</header>
+
+<section class="portfolio" id="portfolio">
+  <div class="portfolio-container">
+
+    <div class="portfolio-text">
+      <h2>My Portfolio</h2>
+      <div class="line"></div>
+      <p id="portfolio-desc"></p>
+    </div>
+
+    <div class="portfolio-images">
+
+      <iframe 
+        src="https://www.youtube.com/embed/S1H587Xblx8"
+        allowfullscreen>
+      </iframe>
+      
+      <img src="buat_portofolio.jpeg" alt="Portfolio Image">
+
+      <iframe 
+        src="https://www.youtube.com/embed/7-ycjN3Rcz8"
+        allowfullscreen>
+      </iframe>
+
+    </div>
+
+  </div>
+</section>
+
+<script>
+// 1. SCRIPT HAMBURGER
+const hamburger = document.getElementById("hamburger");
+const navbar = document.getElementById("navbar");
+
+hamburger.addEventListener("click", () => {
+  hamburger.classList.toggle("active");
+  navbar.classList.toggle("active");
+});
+
+// 2. SCRIPT EFEK KETIK (BERHENTI / TIDAK MENGULANG)
+new Typed('#portfolio-desc', {
+    strings: ['Berikut adalah beberapa hasil karya saya berupa desain visual dan video. Semua konten ditampilkan secara utuh agar mudah dilihat di semua perangkat.'],
+    typeSpeed: 30,      // Kecepatan mengetik
+    loop: false,        // false agar teks berhenti mengetik saat selesai
+    showCursor: false   // Menghilangkan kursor (|) setelah selesai ketik agar rapi
+});
+</script>
+
+</body>
+</html>
